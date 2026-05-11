@@ -1,0 +1,34 @@
+# Pasta de saída (figuras e animações geradas em runtime)
+outputs/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribuições
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# IDEs / editores
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Cache de ferramentas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
