@@ -9,7 +9,7 @@ SEMENTE_PADRAO = 42
 
 class Modelo1D:
     '''
-    Objeto principal.
+    Objeto principal. Representa a simulação do modelo.
     '''
 
     def __init__(self, L: int = 10, inicio: float = 0.5,
