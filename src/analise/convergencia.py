@@ -125,7 +125,8 @@ def convergencia_E(L: int, N: int, saida: str,
         `corte` (int | None): limita a faixa visível em passos. Útil
             para ampliar o início da curva. Se None, mostra todos os N.
         `tempo_continuo` (bool): se True, o eixo horizontal usa o
-            tempo físico acumulado em vez do índice de passos.
+            tempo físico acumulado em vez do índice de passos da
+            cadeia discreta.
     '''
     print(f'  Rodando simulação (L={L}, N={N:.0e})...')
     med = MedidorEnergia(tempo_continuo=tempo_continuo)

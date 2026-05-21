@@ -74,7 +74,7 @@ def plot_percentual_trocas_exteriores(L_lista: list[int],
 def plot_total_vs_L(L_lista: list[int], medidores: list[MedidorFluxo],
                     Ns: list[int], saida: str) -> None:
     '''
-    Plota o fluxo total através da membrana central em função de L,
+    Plota o fluxo total através da aresta central em função de L,
     a partir de medidores já preenchidos e seus respectivos Ns.
     '''
     fluxos = [med.fluxo_total for med in medidores]
@@ -191,9 +191,9 @@ def total_vs_L(L_lista: list[int], iteracoes: int | list[int],
                semente: int = SEMENTE_PADRAO,
                inicio: float = 0.5) -> None:
     '''
-    Fluxo líquido (entradas - saídas, com sinal) através da membrana
-    central, em função de L. 2 versões: em escala
-    linear (em `saida_linear`) e  em escala log-log (em
+    Fluxo líquido (saldo de saltos Kawasaki na aresta central, +1 para
+    a direita e -1 para a esquerda), em função de L. 2 versões: em
+    escala linear (em `saida_linear`) e em escala log-log (em
     `saida_loglog`).
 
     Argumentos:

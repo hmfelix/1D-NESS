@@ -56,7 +56,7 @@ class Modelo1D:
         '''
         # passo de tempo contínuo: corrida exponencial com taxa total L+1
         # dt é o intervalo de tempo físico do passo
-        # self.t é o tempo acumulado desde o início da simulaço
+        # self.t é o tempo acumulado desde o início da simulação
         dt = self.aleatorio.exponential(1.0 / (self.L + 1))
         self.t += dt
 
@@ -126,7 +126,7 @@ class Modelo1D:
     def rodar(self, N: int, progresso: bool = True) -> None:
         '''
         Executa N passos da dinâmica em sequência. Se `progresso=True`,
-        envolve o loop com uma barra de prgresso tqdm.
+        envolve o loop com uma barra de progresso tqdm.
         '''
         iterador = tqdm(range(N), leave=False) if progresso else range(N)
         for _ in iterador:

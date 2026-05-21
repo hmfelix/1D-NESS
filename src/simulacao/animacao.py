@@ -12,7 +12,7 @@ def animar_discreto(modelo, N: int = 1000, fps: int = 30,
                     saida: str = 'outputs/animar_discreto.mp4') -> None:
     '''
     Animação em tempo discreto: cada passo da simulação = um frame.
-    Mostra contadores de energia transportada, entradas e saidas.
+    Mostra contadores de energia transportada, entradas e saídas.
     '''
     intervalo = 1000 / fps  # ms por frame
 
@@ -104,7 +104,7 @@ def animar_discreto(modelo, N: int = 1000, fps: int = 30,
 def animar_continuo(modelo, N: int = 1000, fps: int = 30,
                     saida: str = 'outputs/animar_continuo.mp4') -> None:
     '''
-    Animação em temo contínuo: cada passo ocupa um número de frames
+    Animação em tempo contínuo: cada passo ocupa um número de frames
     proporcional ao respect. dt (corrida exponencial c/ tx L+1).
     '''
     intervalo = 1000 / fps

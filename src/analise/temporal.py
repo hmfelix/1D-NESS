@@ -29,7 +29,8 @@ def plot_fft_E(med: MedidorEnergia, L: int, saida_normal: str,
     Plota FFT dos desvios de E a partir de um MedidorEnergia já preenchido.
 
     Quando `med.tempo_continuo` é False, a FFT é computada sobre a
-    série indexada por passos (eixo de frequência em ciclos/passo).
+    série indexada por passos da cadeia discreta (eixo de frequência
+    em ciclos/passo).
 
     Quando `med.tempo_continuo` é True, a série é reamostrada em
     grade uniforme em tempo físico com `dt_grid = 1/(L+1)` (intervalo
@@ -94,7 +95,7 @@ def plot_tempo_entre_entradas(L_lista: list[int],
 
     Quando os medidores estão em modo `tempo_continuo`, o histograma
     usa as diferenças de tempo físico em vez das diferenças de índice
-    de passo (lable do eixo x e título refletem isso)
+    de passo da cadeia discreta (rótulo do eixo x e título refletem isso).
     '''
     tempo_continuo = bool(medidores) and getattr(medidores[0], 'tempo_continuo', False)
 
@@ -163,7 +164,7 @@ def fft_E(L: int, N: int, saida_normal: str, saida_loglog: str,
             0.5 (metade aleatória) ou 1 (todos cheios).
         `tempo_continuo` (bool): se True, computa a FFT em tempo
             físico. Se False, computa a FFT no índice
-            de passos.
+            de passos da cadeia discreta.
     '''
     print(f'  Rodando simulação (L={L}, N={N:.0e})...')
     med = MedidorEnergia(tempo_continuo=tempo_continuo)
@@ -181,9 +182,10 @@ def tempo_entre_entradas(L_lista: list[int], iteracoes: int | list[int],
                          ylim: tuple[float, float] | None = (0, 0.002),
                          tempo_continuo: bool = False) -> None:
     '''
-    Histogramas (um por L) da distribuição do número de passos entre
-    duas entradas consecutivas (eventos Glauber pela esquerda).
-    Permite ver como a escala de tempo entre entradas cresce com L.
+    Histogramas (um por L) da distribuição do tempo entre duas entradas
+    consecutivas (eventos Glauber pela esquerda). Dependendo de
+    `tempo_continuo`, o "tempo" é o tempo físico ou o índice de passos
+    da cadeia discreta (ver abaixo). Permite ver como a escala cresce com L.
 
     Argumentos:
         `L_lista` (list[int]): lista de tamanhos de rede a simular.
@@ -199,7 +201,8 @@ def tempo_entre_entradas(L_lista: list[int], iteracoes: int | list[int],
             análogo a `xlim`.
         `tempo_continuo` (bool): se True, o histograma é dos tempos
             físicos entre entradas; se False, é dos índices
-            de passos. A escala horizontal muda por ftor +- 1/(L+1)
+            de passos da cadeia discreta. A escala horizontal muda por
+            fator ~ 1/(L+1).
     '''
     Ns = _normalizar_iteracoes(iteracoes, L_lista)
 

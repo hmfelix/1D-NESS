@@ -80,8 +80,8 @@ def _formatar_hora(t: float) -> str:
 def _formatar_duracao(segundos: float) -> str:
     '''
     Formata uma duração em segundos como `HHh MMm SSs`, com cada
-    componente omitido se for zero (sempre mostra pel menos os
-    segundos)
+    componente omitido se for zero (sempre mostra pelo menos os
+    segundos).
     '''
     h = int(segundos // 3600)
     m = int((segundos % 3600) // 60)
@@ -494,12 +494,12 @@ def rodar_fluxo(saida: str, semente: int, cache: CacheVarreduras) -> None:
     fluxo total vs. L em escala linear e em escala log-log). Cada
     figura é uma varredura sobre vários L; aproveita-se reuso a partir
     do cache canônico (PEQUENO, MEDIO, GRANDE, GIGA) e reuso
-     entre as próprias varreduras: para os L em
+    entre as próprias varreduras: para os L em
     `_L_VARREDURA` que também estão em `_L_PQ`, uma única simulação
-    avlusa alimenta `MedidorEntradaSaida`, `MedidorFluxo` e
+    avulsa alimenta `MedidorEntradaSaida`, `MedidorFluxo` e
     `MedidorPQ` em paralelo. Os L exclusivos de `p_q` (acima de
     L_MEDIO, exceto canônicos) rodam simulações dedicadas em seguida.
-    Depois de todas as simulações estarem no cache, faz o plot
+    Depois de todas as simulações estarem no cache, faz o plot.
     '''
     p = _parametros.FLUXO
     p_temp = _parametros.TEMPORAL

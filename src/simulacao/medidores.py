@@ -30,7 +30,7 @@ class MedidorEstadoCompleto:
 class MedidorEnergia:
     '''
     Registra a energia total E ao longo do tempo,
-    com atulização incremental.
+    com atualização incremental.
 
     Argumentos:
         `tempo_continuo` (bool): se True, armazena também a série
@@ -46,7 +46,7 @@ class MedidorEnergia:
         self.t: float = 0.0
 
     def medir(self, modelo, info: dict[str, Any]) -> None:
-        # inicialização na primmeira chamada
+        # inicialização na primeira chamada
         if self.E is None:
             self.E = int(modelo.sigma.sum())
 
@@ -129,7 +129,7 @@ class MedidorPQ:
     Conta saltos da energia para a direita (p) e para a esquerda (q)
     em qualquer sítio interior.
 
-    Se `N_max` for fornecido, o medidor para de registrar depois d N_max
+    Se `N_max` for fornecido, o medidor para de registrar depois de N_max
     passos (continua sendo notificado, mas ignora as chamadas). Útil
     para reusar uma simulação longa: o medidor vê só os primeiros
     N_max passos, como se a simulação tivesse parado ali.
@@ -148,7 +148,7 @@ class MedidorPQ:
         if info['tipo_mapa'] != 'Kawasaki' or not info['flipou']:
             return
         # como o flip já aconteceu, sigma[local] reflete o estado DEPOIS da troca;
-        # ent se sigma[local] == 0, tinha 1 antes -> partícula foi para a direita
+        # então se sigma[local] == 0, tinha 1 antes -> partícula foi para a direita
         if modelo.sigma[info['local']] == 0:
             self.direita += 1
         else:
@@ -157,7 +157,7 @@ class MedidorPQ:
 
 class MedidorEntradaSaida:
     '''
-    Conta entradas (Glauber esquerda) e saidas (Glauber direita).
+    Conta entradas (Glauber esquerda) e saídas (Glauber direita).
     Se `N_max` for fornecido, congela após N_max passos (ver MedidorPQ).
     '''
 
@@ -179,8 +179,10 @@ class MedidorEntradaSaida:
 
 class MedidorFluxo:
     '''
-    Acumula o fluxo (com sinal) através da membrana central.
-    Se `N_max` for fornecido, congela após N_max passos (ver MedidorPQ).
+    Acumula o fluxo (com sinal) através da aresta central, somando
+    +1 para cada Kawasaki que move energia para a direita e -1 para
+    a esquerda. Se `N_max` for fornecido, congela após N_max passos
+    (ver MedidorPQ).
     '''
 
     def __init__(self, N_max: int | None = None) -> None:

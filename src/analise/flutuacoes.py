@@ -172,7 +172,7 @@ def histograma_sitios(L: int, N: int, saida: str,
                       semente: int = SEMENTE_PADRAO,
                       inicio: float = 0) -> None:
     '''
-    Para cada sítio, plta um par de barras com a fração de passos em que ele
+    Para cada sítio, plota um par de barras com a fração de passos em que ele
     valeu 0 e a fração em que valeu 1. Permite comparar visualmente
     a ocupação dos sítios ao longo da rede.
 
